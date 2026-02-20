@@ -1,163 +1,164 @@
-# Binance Trading Bot - Wiki
+# 📘 Binance Trading Bot Wiki
 
-## Table of Contents
-1. [Overview](#overview)
-2. [Architecture](#architecture)
-3. [Core Components](#core-components)
-   - [Bot Engine](#bot-engine)
-   - [Trading Module](#trading-module)
-   - [Data Management](#data-management)
-   - [Indicators](#indicators)
-4. [Installation](#installation)
-5. [Configuration](#configuration)
-6. [Usage](#usage)
-7. [Trading Strategies](#trading-strategies)
-8. [Backtesting](#backtesting)
-9. [Security](#security)
-10. [Troubleshooting](#troubleshooting)
-11. [FAQ](#faq)
+Welcome to the comprehensive documentation for the **Binance Trading Bot**, an advanced Python-based algorithmic trading bot that works with the Binance Spot & Margin markets, generates buy/sell signals using multiple strategies, and integrates with Telegram for monitoring and control. :contentReference[oaicite:1]{index=1}
 
-## Overview
+---
 
-The Binance Trading Bot is a sophisticated trading automation system that integrates with the Binance cryptocurrency exchange. It provides automated trading capabilities, technical analysis, and portfolio management through a Telegram interface.
+## 🧠 Overview
 
-## Architecture
+**Binance Trading Bot** is a modular and secure trading automation project that uses technical indicators such as RSI, StochRSI, EMA, SMA, Golden Cross, and DCA to generate trading signals and execute automated strategies. It supports risk management features, scheduling, backtesting, and remote control via Telegram. :contentReference[oaicite:2]{index=2}
 
-The bot follows a modular architecture with clear separation of concerns:
+---
+
+## 🚀 Features
+
+- **Algorithmic Trading Strategies**  
+  Uses RSI, StochRSI, EMA, SMA, and Golden Cross indicators for signal generation. :contentReference[oaicite:3]{index=3}  
+- **Risk Management**  
+  Integrated Stop Loss, Take Profit, and Trailing Stop options. :contentReference[oaicite:4]{index=4}  
+- **Scheduler**  
+  Run analyses on hourly or daily schedules without blocking loops. :contentReference[oaicite:5]{index=5}  
+- **Backtesting Support**  
+  Simulate strategies on historical data before deploying live. :contentReference[oaicite:6]{index=6}  
+- **Secure Configuration**  
+  API keys are stored through environment variables (not hardcoded). :contentReference[oaicite:7]{index=7}  
+- **Telegram Integration**  
+  Full bot control and signal alerts via Telegram commands. :contentReference[oaicite:8]{index=8}
+
+---
+
+## 📦 Getting Started
+
+### 📥 Installation
+
+Clone the repository and install dependencies:
+
+```bash
+git clone https://github.com/beydah/Binance-Trading-Bot.git
+cd Binance-Trading-Bot
+pip install -r requirements.txt
+````
+
+### 🛠 Configuration
+
+1. Copy `.env.example` to `.env`
+2. Add your **Binance API key and secret**
+3. Configure any additional settings (Telegram credentials, strategies, risk parameters)
+
+---
+
+## ▶️ Running the Bot
+
+Start the bot using:
+
+```bash
+python src/main.py
+```
+
+After startup, the bot will connect to Binance using the API credentials, begin data gathering, evaluate signals, and send alerts via Telegram based on configured strategies. ([[GitHub](https://github.com/beydah/Binance-Trading-Bot)][1])
+
+---
+
+## 📊 Architecture & Project Structure
 
 ```
-src/
-├── main.py                # Entry point
-├── engine/
-│   ├── bot/              # Telegram bot and message handling
-│   ├── data/             # Data management and I/O operations
-│   ├── settings/         # Configuration and API settings
-│   └── trade/            # Trading logic and indicators
+Binance-Trading-Bot/
+├── documents/               # Detailed guides & documentation
+├── src/
+│   ├── main.py              # Entry point
+│   ├── config.py            # Configuration loading and management
+│   ├── bot/                 # Telegram bot interface and handlers
+│   ├── engine/              # Trading engine core logic & strategy evaluation
+│   ├── data/                # Databases, models, persistence layer
+│   └── utils/               # Logging, utilities, helpers
+├── tests/                   # Unit tests
+├── .env.example             # Environment variables template
+└── requirements.txt         # Python dependencies
 ```
 
-## Core Components
+---
 
-### Bot Engine
-- Manages the Telegram bot interface
-- Handles user commands and notifications
-- Processes trading signals and executes trades
+## 📈 Trading Strategies
 
-### Trading Module
-- Implements trading strategies
-- Manages buy/sell orders
-- Handles position sizing and risk management
-- Supports DCA (Dollar-Cost Averaging) strategies
+The bot supports multiple technical indicators and strategy types:
 
-### Data Management
-- Fetches and processes market data
-- Manages local data storage
-- Handles wallet and transaction history
+### 🔹 RSI (Relative Strength Index)
 
-### Indicators
-- Technical indicators including:
-  - RSI (Relative Strength Index)
-  - StochRSI (Stochastic RSI)
-  - EMA (Exponential Moving Average)
-  - MA (Moving Average)
-  - Custom DCA signals
+Used to determine overbought or oversold conditions.
 
-## Installation
+### 🔹 StochRSI
 
-1. Clone the repository:
-   ```bash
-   git clone https://github.com/yourusername/binance-trading-bot.git
-   cd binance-trading-bot
-   ```
+Provides momentum signals based on momentum of the RSI itself.
 
-2. Create and activate a virtual environment:
-   ```bash
-   python -m venv venv
-   source venv/bin/activate  # On Windows: .\venv\Scripts\activate
-   ```
+### 🔹 EMA / SMA
 
-3. Install dependencies:
-   ```bash
-   pip install -r requirements.txt
-   ```
+Exponential and simple moving averages help confirm trend direction.
 
-## Configuration
+### 🔹 Golden Cross
 
-1. Create a `.env` file in the root directory with your API keys:
-   ```
-   TELEGRAM_BOT_TOKEN=your_telegram_bot_token
-   TELEGRAM_USER_ID=your_telegram_user_id
-   BINANCE_API_KEY=your_binance_api_key
-   BINANCE_API_SECRET=your_binance_api_secret
-   ```
+Bullish signal when short-term moving average crosses above long-term average.
 
-2. Configure trading parameters in the settings files as needed.
+### 🔹 DCA (Dollar Cost Averaging)
 
-## Usage
+Strategic entry positions at multiple price levels to lower average cost.
 
-1. Start the bot:
-   ```bash
-   python src/main.py
-   ```
+---
 
-2. Interact with the bot through Telegram using the configured commands.
+## 🤖 Telegram Features
 
-## Trading Strategies
+The Telegram integration allows:
 
-The bot implements several trading strategies, including:
+* Real-time trading alerts
+* Starting/stopping the bot
+* Viewing status and statistics
+* Managing strategy parameters
 
-### DCA (Dollar-Cost Averaging)
-- Automatically buys assets at regular intervals
-- Reduces impact of market volatility
-- Configurable intervals and amounts
+*Commands and features depend on how Telegram bot logic is implemented.*
 
-### Technical Analysis Based
-- Uses RSI, StochRSI, and moving averages
-- Generates buy/sell signals based on technical indicators
-- Customizable indicator parameters
+---
 
-## Backtesting
+## 📊 Backtesting
 
-The bot includes backtesting capabilities to evaluate trading strategies:
-- Test strategies against historical data
-- Performance metrics and analytics
-- Risk/reward analysis
+Backtesting allows you to validate strategies using historical candle data, offering insights into past performance without risking real funds.
 
-## Security
+> ⚠️ Real performance might differ due to market conditions and latency.
 
-- **Important**: Never share your API keys or `.env` file
-- Use read-only API keys if possible
-- Regularly monitor your account activity
-- The bot only requires trading permissions, not withdrawal permissions
+---
 
-## Troubleshooting
+## ⚠️ Risk Notice
 
-### Common Issues
-1. **API Connection Issues**
-   - Verify your API keys
-   - Check your internet connection
-   - Ensure Binance API is operational
+**This bot is meant for educational and experimental purposes only.**
+Cryptocurrency markets can be volatile and trading involves risk of loss. Always run backtests and use caution when enabling live trading. ([[GitHub](https://github.com/beydah/Binance-Trading-Bot)][1])
 
-2. **Dependency Issues**
-   - Ensure all dependencies are installed
-   - Use the exact versions specified in requirements.txt
+---
 
-3. **Permission Issues**
-   - Check file permissions for data storage
-   - Ensure the bot has write access to its working directory
+## 🤝 Contributing
 
-## FAQ
+All contributions are welcome!
 
-### Is this bot suitable for beginners?
-This bot is designed for users with some trading experience. It's recommended to test with small amounts first.
+1. Fork the repository
+2. Create a new feature branch
+3. Add code and documentation
+4. Submit a Pull Request
 
-### What's the minimum investment required?
-The minimum investment depends on the trading pairs and your risk tolerance. Check Binance's minimum trade amounts for specific pairs.
+Check the `CONTRIBUTING.md` for detailed contribution guidelines. ([[GitHub](https://github.com/beydah/Binance-Trading-Bot)][1])
 
-### How often does the bot trade?
-Trading frequency depends on market conditions and your strategy settings. The bot can be configured for both high-frequency and long-term trading.
+---
 
-### Is my money safe?
-While the bot implements safety measures, all trading involves risk. Never invest more than you can afford to lose.
+## 🧾 License
 
-### How can I contribute?
-See our [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines on how to contribute to the project.
+This project is released under the **MIT License**, granting permission to use, modify, and distribute freely while including the original copyright. ([[GitHub](https://github.com/beydah/Binance-Trading-Bot)][1])
+
+---
+
+## 📌 Additional Resources
+
+* 📄 `documents/installation.md` — Installation and setup guidance
+* 📄 `documents/usage.md` — Detailed usage examples
+* 📄 `CONTRIBUTING.md` — Contribution rules
+* 🔐 `SECURITY.md` — Security disclosure and guidelines
+
+---
+
+*Happy trading and experimenting! 🚀*
+

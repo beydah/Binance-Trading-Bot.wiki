@@ -55,7 +55,7 @@ Start the bot using:
 python src/main.py
 ```
 
-After startup, the bot will connect to Binance using the API credentials, begin data gathering, evaluate signals, and send alerts via Telegram based on configured strategies. ([[GitHub](https://github.com/beydah/Binance-Trading-Bot)][1])
+After startup, the bot will connect to Binance using the API credentials, begin data gathering, evaluate signals, and send alerts via Telegram based on configured strategies.
 
 ---
 
@@ -128,7 +128,7 @@ Backtesting allows you to validate strategies using historical candle data, offe
 ## ⚠️ Risk Notice
 
 **This bot is meant for educational and experimental purposes only.**
-Cryptocurrency markets can be volatile and trading involves risk of loss. Always run backtests and use caution when enabling live trading. ([[GitHub](https://github.com/beydah/Binance-Trading-Bot)][1])
+Cryptocurrency markets can be volatile and trading involves risk of loss. Always run backtests and use caution when enabling live trading.
 
 ---
 
@@ -141,13 +141,13 @@ All contributions are welcome!
 3. Add code and documentation
 4. Submit a Pull Request
 
-Check the `CONTRIBUTING.md` for detailed contribution guidelines. ([[GitHub](https://github.com/beydah/Binance-Trading-Bot)][1])
+Check the `CONTRIBUTING.md` for detailed contribution guidelines.
 
 ---
 
 ## 🧾 License
 
-This project is released under the **MIT License**, granting permission to use, modify, and distribute freely while including the original copyright. ([[GitHub](https://github.com/beydah/Binance-Trading-Bot)][1])
+This project is released under the **MIT License**, granting permission to use, modify, and distribute freely while including the original copyright. 
 
 ---
 
